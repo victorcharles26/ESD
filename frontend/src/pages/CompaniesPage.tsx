@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { IconDownload, IconFileText } from '../components/ui/Icons';
 import {
   Company,
   CompanyStatus,
@@ -92,7 +93,7 @@ export function CompaniesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Companies (CRM)</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Companies</h1>
           <p className="text-sm text-slate-400">
             Manage corporate clients, contacts, and opportunities.
           </p>
@@ -109,9 +110,9 @@ export function CompaniesPage() {
               }));
               exportToCSV(data, 'companies');
             }}
-            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors"
+            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors inline-flex items-center gap-2"
           >
-            📥 Export CSV
+            <IconDownload className="w-4 h-4" /> Export CSV
           </button>
           <button
             onClick={() => {
@@ -126,9 +127,9 @@ export function CompaniesPage() {
               const html = generateTable(headers, rows);
               exportToHTML('Companies Report', `Status: ${statusFilter === 'all' ? 'All' : statusFilter}`, html);
             }}
-            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors"
+            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors inline-flex items-center gap-2"
           >
-            📄 Export HTML
+            <IconFileText className="w-4 h-4" /> Export HTML
           </button>
           <button
             onClick={openCreate}
@@ -186,8 +187,15 @@ export function CompaniesPage() {
           </thead>
           <tbody>
             {filtered.map((c) => (
-              <tr key={c.id} className="border-b border-slate-800/60 last:border-0">
-                <td className="py-2">{c.name}</td>
+              <tr key={c.id} className="border-b border-slate-800/60 last:border-0 hover:bg-white/[.02] transition-colors">
+                <td className="py-2">
+                  <Link
+                    to={`/crm/companies/${c.id}`}
+                    className="font-medium text-slate-100 hover:text-primary transition-colors"
+                  >
+                    {c.name}
+                  </Link>
+                </td>
                 <td className="py-2 text-slate-300">{c.industry ?? '-'}</td>
                 <td className="py-2">
                   <span className="inline-flex items-center rounded-full bg-primary/10 text-primary px-2 py-0.5 text-xs">

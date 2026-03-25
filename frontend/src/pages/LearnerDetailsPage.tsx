@@ -12,6 +12,7 @@ import {
   demoUpdateLearner
 } from '../lib/demoStore';
 import { Modal } from '../components/ui/Modal';
+import { IconArrowLeft, IconArrowRight } from '../components/ui/Icons';
 
 type Tab = 'profile' | 'documents' | 'attendance' | 'history' | 'compliance';
 
@@ -85,10 +86,10 @@ export function LearnerDetailsPage() {
     return (
       <div className="space-y-4">
         <button
-          className="text-xs text-slate-400 hover:text-white"
+          className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white"
           onClick={() => navigate('/learners')}
         >
-          ← Back to learners
+          <IconArrowLeft className="w-4 h-4" /> Back to learners
         </button>
         <p className="text-sm text-slate-300">Learner not found.</p>
       </div>
@@ -147,10 +148,10 @@ export function LearnerDetailsPage() {
       <div className="flex items-center justify-between">
         <div>
           <button
-            className="text-xs text-slate-400 hover:text-white mb-1"
+            className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white mb-1"
             onClick={() => navigate('/learners')}
           >
-            ← Back to learners
+            <IconArrowLeft className="w-4 h-4" /> Back to learners
           </button>
           <h1 className="text-2xl font-semibold tracking-tight">
             {learner.first_name} {learner.last_name}
@@ -427,8 +428,8 @@ export function LearnerDetailsPage() {
           </div>
         }
       >
-        <p className="text-sm text-slate-300 mb-3">
-          {titleCaseStatus(learner.status)} → {statusModal ? titleCaseStatus(statusModal.to) : ''}
+        <p className="text-sm text-slate-300 mb-3 flex items-center gap-1.5">
+          {titleCaseStatus(learner.status)} <IconArrowRight className="w-3 h-3 inline" /> {statusModal ? titleCaseStatus(statusModal.to) : ''}
         </p>
         <label className="block text-xs text-slate-400 mb-1">Reason (required)</label>
         <input

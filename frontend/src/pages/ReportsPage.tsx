@@ -1,4 +1,5 @@
 import { demoGet, demoSeedIfEmpty } from '../lib/demoStore';
+import { IconDownload, IconFileText } from '../components/ui/Icons';
 import { exportToCSV, exportToHTML, generateTable } from '../lib/export';
 
 export function ReportsPage() {
@@ -103,9 +104,9 @@ export function ReportsPage() {
               ];
               exportToCSV(data, 'reports-summary');
             }}
-            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors"
+            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors inline-flex items-center gap-2"
           >
-            📥 Export CSV
+            <IconDownload className="w-4 h-4" /> Export CSV
           </button>
           <button
             onClick={() => {
@@ -114,9 +115,9 @@ export function ReportsPage() {
               const html = generateTable(headers, rows);
               exportToHTML('Monthly Revenue Report', `Year ${year}`, html);
             }}
-            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors"
+            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors inline-flex items-center gap-2"
           >
-            📄 Export HTML
+            <IconFileText className="w-4 h-4" /> Export HTML
           </button>
         </div>
       </div>

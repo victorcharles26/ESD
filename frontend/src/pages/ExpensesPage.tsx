@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { IconDownload, IconFileText, IconCheck, IconArrowRight, IconReceipt, IconBuilding, IconContract, IconSettings, IconFile, IconFolder } from '../components/ui/Icons';
 import {
   Expense,
   ExpenseCategory,
@@ -22,14 +23,14 @@ function titleCase(s: string) {
     .join(' ');
 }
 
-const categoryConfig: Record<ExpenseCategory, { label: string; icon: string; color: string }> = {
-  travel: { label: 'Travel', icon: '→', color: 'bg-blue-500/10 text-blue-300' },
-  meals: { label: 'Meals', icon: '≋', color: 'bg-orange-500/10 text-orange-300' },
-  office: { label: 'Office', icon: '▪', color: 'bg-slate-500/10 text-slate-300' },
-  contracts: { label: 'Contracts', icon: '≈', color: 'bg-purple-500/10 text-purple-300' },
-  utilities: { label: 'Utilities', icon: '◆', color: 'bg-yellow-500/10 text-yellow-300' },
-  supplies: { label: 'Supplies', icon: '▢', color: 'bg-green-500/10 text-green-300' },
-  other: { label: 'Other', icon: '◇', color: 'bg-slate-500/10 text-slate-300' }
+const categoryConfig: Record<ExpenseCategory, { label: string; icon: React.ReactNode; color: string }> = {
+  travel: { label: 'Travel', icon: <IconArrowRight className="w-3 h-3" />, color: 'bg-blue-500/10 text-blue-300' },
+  meals: { label: 'Meals', icon: <IconReceipt className="w-3 h-3" />, color: 'bg-orange-500/10 text-orange-300' },
+  office: { label: 'Office', icon: <IconBuilding className="w-3 h-3" />, color: 'bg-slate-500/10 text-slate-300' },
+  contracts: { label: 'Contracts', icon: <IconContract className="w-3 h-3" />, color: 'bg-purple-500/10 text-purple-300' },
+  utilities: { label: 'Utilities', icon: <IconSettings className="w-3 h-3" />, color: 'bg-yellow-500/10 text-yellow-300' },
+  supplies: { label: 'Supplies', icon: <IconFile className="w-3 h-3" />, color: 'bg-green-500/10 text-green-300' },
+  other: { label: 'Other', icon: <IconFolder className="w-3 h-3" />, color: 'bg-slate-500/10 text-slate-300' }
 };
 
 export function ExpensesPage() {
@@ -181,9 +182,9 @@ export function ExpensesPage() {
               }));
               exportToCSV(data, 'expenses');
             }}
-            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors"
+            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors inline-flex items-center gap-2"
           >
-            📥 Export CSV
+            <IconDownload className="w-4 h-4" /> Export CSV
           </button>
           <button
             onClick={() => {
@@ -197,9 +198,9 @@ export function ExpensesPage() {
               const html = generateTable(headers, rows);
               exportToHTML('Expenses Report', `Category: ${categoryFilter === 'all' ? 'All' : titleCase(categoryFilter)}`, html);
             }}
-            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors"
+            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors inline-flex items-center gap-2"
           >
-            📄 Export HTML
+            <IconFileText className="w-4 h-4" /> Export HTML
           </button>
           <button
             onClick={openCreate}
@@ -305,7 +306,7 @@ export function ExpensesPage() {
                 <td className="py-2 text-slate-400">{e.expense_date}</td>
                 <td className="py-2">
                   {e.receipt_uploaded ? (
-                    <span className="text-xs text-emerald-400">✓ Yes</span>
+                    <span className="text-xs text-emerald-400 inline-flex items-center gap-1"><IconCheck className="w-3.5 h-3.5 inline text-emerald-400" /> Yes</span>
                   ) : (
                     <span className="text-xs text-slate-500">—</span>
                   )}

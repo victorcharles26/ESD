@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { IconDownload, IconFileText, IconCheck } from '../components/ui/Icons';
 import {
   Payment,
   PaymentMethod,
@@ -172,9 +173,9 @@ export function PaymentsPage() {
               }));
               exportToCSV(data, 'payments');
             }}
-            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors"
+            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors inline-flex items-center gap-2"
           >
-            📥 Export CSV
+            <IconDownload className="w-4 h-4" /> Export CSV
           </button>
           <button
             onClick={() => {
@@ -189,9 +190,9 @@ export function PaymentsPage() {
               const html = generateTable(headers, rows);
               exportToHTML('Payments Report', `Method: ${methodFilter === 'all' ? 'All' : titleCase(methodFilter)}`, html);
             }}
-            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors"
+            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors inline-flex items-center gap-2"
           >
-            📄 Export HTML
+            <IconFileText className="w-4 h-4" /> Export HTML
           </button>
           <button
             onClick={openCreate}
@@ -294,7 +295,7 @@ export function PaymentsPage() {
                 <td className="py-2 text-slate-400">{p.reference || '-'}</td>
                 <td className="py-2">
                   {p.proof_of_payment ? (
-                    <span className="text-xs text-emerald-400">✓ Uploaded</span>
+                    <span className="text-xs text-emerald-400 inline-flex items-center gap-1"><IconCheck className="w-3.5 h-3.5 inline text-emerald-400" /> Uploaded</span>
                   ) : (
                     <span className="text-xs text-slate-500">—</span>
                   )}

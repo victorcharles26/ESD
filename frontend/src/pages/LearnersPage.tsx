@@ -10,6 +10,7 @@ import {
   demoUpdateLearner
 } from '../lib/demoStore';
 import { Modal } from '../components/ui/Modal';
+import { IconDownload, IconFileText } from '../components/ui/Icons';
 import { exportToCSV, exportToHTML, generateTable } from '../lib/export';
 import { TaskBadge, checkMissingDocs, checkLowAttendance } from '../components/ui/TaskBadge';
 
@@ -163,9 +164,9 @@ export function LearnersPage() {
               }));
               exportToCSV(data, 'learners');
             }}
-            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors"
           >
-            📥 Export CSV
+            <IconDownload className="w-4 h-4" /> Export CSV
           </button>
           <button
             onClick={() => {
@@ -180,9 +181,9 @@ export function LearnersPage() {
               const html = generateTable(headers, rows);
               exportToHTML('Learners Report', `Status: ${statusFilter === 'all' ? 'All' : statusFilter}`, html);
             }}
-            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors"
           >
-            📄 Export HTML
+            <IconFileText className="w-4 h-4" /> Export HTML
           </button>
           <button
             onClick={openCreate}
