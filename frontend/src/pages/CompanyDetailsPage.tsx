@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { IconArrowLeft } from '../components/ui/Icons';
 import {
   Company,
   Contact,
@@ -91,10 +92,10 @@ export function CompanyDetailsPage() {
     return (
       <div className="space-y-4">
         <button
-          className="text-xs text-slate-400 hover:text-white"
+          className="text-xs text-slate-400 hover:text-white inline-flex items-center gap-2"
           onClick={() => navigate('/crm/companies')}
         >
-          ← Back to companies
+          <IconArrowLeft className="w-4 h-4" /> Back to companies
         </button>
         <p className="text-sm text-slate-300">Company not found.</p>
       </div>
@@ -272,10 +273,10 @@ export function CompanyDetailsPage() {
       <div className="flex items-center justify-between">
         <div>
           <button
-            className="text-xs text-slate-400 hover:text-white mb-1"
+            className="text-xs text-slate-400 hover:text-white mb-1 inline-flex items-center gap-2"
             onClick={() => navigate('/crm/companies')}
           >
-            ← Back to companies
+            <IconArrowLeft className="w-4 h-4" /> Back to companies
           </button>
           <h1 className="text-2xl font-semibold tracking-tight">{company.name}</h1>
           <p className="text-sm text-slate-400">

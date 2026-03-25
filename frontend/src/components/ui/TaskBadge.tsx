@@ -2,6 +2,8 @@
  * Task indicator badges for missing documents, attendance issues, overdue invoices
  */
 
+import { IconFile, IconChart, IconCreditCard, IconClock } from './Icons';
+
 interface TaskBadgeProps {
   type: 'missing-docs' | 'low-attendance' | 'overdue-invoice' | 'expiring-contract';
   count?: number;
@@ -14,28 +16,28 @@ const badgeConfig = {
     bgColor: 'bg-red-100',
     textColor: 'text-red-700',
     borderColor: 'border-red-300',
-    icon: '📄'
+    icon: <IconFile className="w-3.5 h-3.5" />
   },
   'low-attendance': {
     label: 'Low Attendance',
     bgColor: 'bg-amber-100',
     textColor: 'text-amber-700',
     borderColor: 'border-amber-300',
-    icon: '📊'
+    icon: <IconChart className="w-3.5 h-3.5" />
   },
   'overdue-invoice': {
     label: 'Overdue Invoice',
     bgColor: 'bg-red-100',
     textColor: 'text-red-700',
     borderColor: 'border-red-300',
-    icon: '💳'
+    icon: <IconCreditCard className="w-3.5 h-3.5" />
   },
   'expiring-contract': {
     label: 'Expiring Soon',
     bgColor: 'bg-amber-100',
     textColor: 'text-amber-700',
     borderColor: 'border-amber-300',
-    icon: '⏰'
+    icon: <IconClock className="w-3.5 h-3.5" />
   }
 };
 
@@ -52,7 +54,7 @@ export function TaskBadge({ type, count, size = 'sm' }: TaskBadgeProps) {
       `}
       title={config.label}
     >
-      <span>{config.icon}</span>
+      <span className="flex items-center">{config.icon}</span>
       <span>{config.label}</span>
       {count ? <span className="font-semibold">({count})</span> : null}
     </span>

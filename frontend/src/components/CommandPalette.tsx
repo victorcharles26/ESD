@@ -4,6 +4,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { demoGet } from '../lib/demoStore';
+import { IconGraduationCap, IconClipboard, IconBuilding, IconUsers } from '../components/ui/Icons';
 
 type SearchResult = {
   id: string;
@@ -11,7 +12,7 @@ type SearchResult = {
   title: string;
   subtitle?: string;
   path: string;
-  icon: string;
+  Icon: React.ComponentType<{ className?: string }>;
 };
 
 interface CommandPaletteProps {
@@ -51,7 +52,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
           title: `${learner.first_name} ${learner.last_name}`,
           subtitle: `${learner.cohort} • ${learner.status}`,
           path: `/learners/${learner.id}`,
-          icon: '◉'
+          Icon: IconGraduationCap
         });
       }
     });
@@ -66,7 +67,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
           title: `${applicant.first_name} ${applicant.last_name}`,
           subtitle: `${applicant.cohort} • ${applicant.status}`,
           path: `/recruitment/applicants`,
-          icon: '◆'
+          Icon: IconClipboard
         });
       }
     });
@@ -81,7 +82,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
           title: company.name,
           subtitle: `${company.learners} learners • ${company.status}`,
           path: `/crm/companies/${company.id}`,
-          icon: '▪'
+          Icon: IconBuilding
         });
       }
     });
@@ -97,7 +98,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
           title: cohort,
           subtitle: `${count} learners`,
           path: `/learners?cohort=${encodeURIComponent(cohort)}`,
-          icon: '≈'
+          Icon: IconUsers
         });
       }
     });
@@ -166,7 +167,9 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
             {/* Results */}
             {results.length > 0 ? (
               <div className="max-h-64 overflow-y-auto">
-                {results.map((result, idx) => (
+                {results.map((result, idx) => {
+                  const Icon = result.Icon;
+                  return (
                   <button
                     key={result.id}
                     onClick={() => {
@@ -180,7 +183,9 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
                       border-b border-border last:border-b-0
                     `}
                   >
-                    <span className="text-lg flex-shrink-0">{result.icon}</span>
+                    <span className="flex-shrink-0 text-slate-400">
+                      <Icon className="w-4 h-4" />
+                    </span>
                     <div className="flex-1 min-w-0">
                       <div className="font-medium text-slate-100 truncate">
                         {result.title}
@@ -190,7 +195,8 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
                       )}
                     </div>
                   </button>
-                ))}
+                  );
+                })}
               </div>
             ) : query ? (
               <div className="px-3 py-8 text-center text-sm text-slate-400">
@@ -206,9 +212,9 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
             <div className="border-t border-border px-3 py-2 text-xs text-slate-500 flex gap-2 justify-center">
               <span>↓↑ navigate</span>
               <span>•</span>
-              <span>⏎ select</span>
+              <span>Enter select</span>
               <span>•</span>
-              <span>esc close</span>
+              <span>Esc close</span>
             </div>
           </div>
         </div>

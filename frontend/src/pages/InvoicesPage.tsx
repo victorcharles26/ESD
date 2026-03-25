@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { IconDownload, IconFileText } from '../components/ui/Icons';
 import {
   Invoice,
   InvoiceStatus,
@@ -154,9 +155,9 @@ export function InvoicesPage() {
               }));
               exportToCSV(data, 'invoices');
             }}
-            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors"
+            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors inline-flex items-center gap-2"
           >
-            📥 Export CSV
+            <IconDownload className="w-4 h-4" /> Export CSV
           </button>
           <button
             onClick={() => {
@@ -172,9 +173,9 @@ export function InvoicesPage() {
               const html = generateTable(headers, rows);
               exportToHTML('Invoices Report', `Status: ${statusFilter === 'all' ? 'All' : statusFilter}`, html);
             }}
-            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors"
+            className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors inline-flex items-center gap-2"
           >
-            📄 Export HTML
+            <IconFileText className="w-4 h-4" /> Export HTML
           </button>
           <button
             onClick={openCreate}

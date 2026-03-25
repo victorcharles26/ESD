@@ -14,6 +14,7 @@ import { Modal } from '../components/ui/Modal';
 import { parseCsv } from '../lib/csv';
 import { exportToCSV, exportToHTML, generateTable } from '../lib/export';
 import { TaskBadge, checkMissingDocs } from '../components/ui/TaskBadge';
+import { IconDownload, IconFileText, IconArrowRight } from '../components/ui/Icons';
 
 function titleCaseStatus(s: string) {
   return s
@@ -279,7 +280,7 @@ export function ApplicantsPage() {
             }}
             className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors"
           >
-            📥 Export CSV
+            <IconDownload className="w-4 h-4" /> Export CSV
           </button>
           <button
             onClick={() => {
@@ -296,7 +297,7 @@ export function ApplicantsPage() {
             }}
             className="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs text-slate-100 transition-colors"
           >
-            📄 Export HTML
+            <IconFileText className="w-4 h-4" /> Export HTML
           </button>
           <button
             onClick={openCsvImport}
@@ -451,7 +452,7 @@ export function ApplicantsPage() {
                                 className="px-2 py-1 rounded-md bg-background border border-border text-[10px] hover:bg-slate-800/60"
                                 onClick={() => requestStatusChange(a, to)}
                               >
-                                → {titleCaseStatus(to)}
+                                <IconArrowRight className="w-3 h-3 inline" /> {titleCaseStatus(to)}
                               </button>
                             ))}
                           <button
@@ -826,7 +827,8 @@ export function ApplicantsPage() {
           {statusModal ? (
             <>
               {statusModal.applicant.first_name} {statusModal.applicant.last_name}:{' '}
-              <span className="text-slate-100">{titleCaseStatus(statusModal.applicant.status)}</span> →{' '}
+              <span className="text-slate-100">{titleCaseStatus(statusModal.applicant.status)}</span>{' '}
+              <IconArrowRight className="w-3 h-3 inline" />{' '}
               <span className="text-slate-100">{titleCaseStatus(statusModal.to)}</span>
             </>
           ) : null}

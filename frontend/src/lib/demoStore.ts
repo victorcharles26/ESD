@@ -221,6 +221,33 @@ export type Expense = {
   created_at: string; // ISO
 };
 
+export type DocOwnerType =
+  | 'learner'
+  | 'applicant'
+  | 'company'
+  | 'contract'
+  | 'invoice'
+  | 'cohort'
+  | 'other';
+
+export type DocStatus = 'uploaded' | 'verified' | 'rejected';
+
+export type DemoDocument = {
+  id: string;
+  tenant_id: string;
+  owner_type: DocOwnerType;
+  owner_id: string;
+  owner_name: string;
+  doc_type: string;
+  file_name: string;
+  status: DocStatus;
+  uploaded_at: string;
+  uploaded_by: string;
+  verified_at?: string;
+  verified_by?: string;
+  notes?: string;
+};
+
 type DemoDb = {
   version: 1;
   tenant_id: string;
@@ -236,6 +263,7 @@ type DemoDb = {
   invoices: Invoice[];
   payments: Payment[];
   expenses: Expense[];
+  documents: DemoDocument[];
 };
 
 const STORAGE_KEY = 'esdops.demo.v1';
@@ -474,6 +502,88 @@ function defaultDb(): DemoDb {
         notes: 'Printing and binding',
         created_at: nowIso()
       }
+    ],
+    documents: [
+      {
+        id: makeId('doc'),
+        tenant_id,
+        owner_type: 'learner',
+        owner_id: 'seed-learner-ayanda',
+        owner_name: 'Ayanda Mokoena',
+        doc_type: 'id_copy',
+        file_name: 'ayanda_id_copy.pdf',
+        status: 'verified',
+        uploaded_at: nowIso(),
+        uploaded_by: 'System',
+        verified_at: nowIso(),
+        verified_by: 'Admin'
+      },
+      {
+        id: makeId('doc'),
+        tenant_id,
+        owner_type: 'learner',
+        owner_id: 'seed-learner-ayanda',
+        owner_name: 'Ayanda Mokoena',
+        doc_type: 'cv',
+        file_name: 'ayanda_cv.pdf',
+        status: 'verified',
+        uploaded_at: nowIso(),
+        uploaded_by: 'System',
+        verified_at: nowIso(),
+        verified_by: 'Admin'
+      },
+      {
+        id: makeId('doc'),
+        tenant_id,
+        owner_type: 'learner',
+        owner_id: 'seed-learner-sanele',
+        owner_name: 'Sanele Khumalo',
+        doc_type: 'id_copy',
+        file_name: 'sanele_id.pdf',
+        status: 'uploaded',
+        uploaded_at: nowIso(),
+        uploaded_by: 'System'
+      },
+      {
+        id: makeId('doc'),
+        tenant_id,
+        owner_type: 'company',
+        owner_id: 'seed-company-ubuntu',
+        owner_name: 'Ubuntu Bank',
+        doc_type: 'bbee_certificate',
+        file_name: 'ubuntu_bank_bbee_2025.pdf',
+        status: 'verified',
+        uploaded_at: nowIso(),
+        uploaded_by: 'System',
+        verified_at: nowIso(),
+        verified_by: 'Admin'
+      },
+      {
+        id: makeId('doc'),
+        tenant_id,
+        owner_type: 'contract',
+        owner_id: 'seed-contract-1',
+        owner_name: 'Ubuntu Bank - Skills Programme',
+        doc_type: 'contract_pdf',
+        file_name: 'CT-2025-001_signed.pdf',
+        status: 'verified',
+        uploaded_at: nowIso(),
+        uploaded_by: 'System',
+        verified_at: nowIso(),
+        verified_by: 'Admin'
+      },
+      {
+        id: makeId('doc'),
+        tenant_id,
+        owner_type: 'applicant',
+        owner_id: 'seed-app-thandi',
+        owner_name: 'Thandi Nkosi',
+        doc_type: 'cv',
+        file_name: 'thandi_cv.pdf',
+        status: 'uploaded',
+        uploaded_at: nowIso(),
+        uploaded_by: 'Thandi Nkosi'
+      }
     ]
   };
 }
@@ -574,7 +684,8 @@ export function demoGet(): DemoDb {
     contracts: db.contracts ?? [],
     invoices: db.invoices ?? [],
     payments: db.payments ?? [],
-    expenses: db.expenses ?? []
+    expenses: db.expenses ?? [],
+    documents: db.documents ?? []
   };
   // persist normalization so pages don't crash later
   demoSet(normalized);
@@ -805,12 +916,53 @@ export function demoSetLearnerDocumentStatus(args: {
     (requiredDocs.proof_of_address_required && nextDocs.proof_of_address !== 'verified') ||
     (requiredDocs.bank_confirmation_required && nextDocs.bank_confirmation !== 'verified');
 
-  demoSet({
+  const updatedDb = {
     ...db,
     learners: db.learners.map((x) =>
       x.id === l.id ? { ...x, document_verification: nextDocs, onboarding_complete: !missingRequired } : x
     )
-  });
+  };
+
+  const learnerName = `${l.first_name} ${l.last_name}`;
+  const existing = updatedDb.documents.find(
+    (d) => d.owner_type === 'learner' && d.owner_id === l.id && d.doc_type === args.doc
+  );
+  const docStatus: DocStatus = args.status === 'verified' ? 'verified' : args.status === 'rejected' ? 'rejected' : 'uploaded';
+
+  if (existing) {
+    updatedDb.documents = updatedDb.documents.map((d) =>
+      d.id === existing.id
+        ? {
+            ...d,
+            status: docStatus,
+            ...(docStatus === 'verified' || docStatus === 'rejected'
+              ? { verified_at: nowIso(), verified_by: 'Admin' }
+              : {})
+          }
+        : d
+    );
+  } else if (args.status !== 'missing') {
+    updatedDb.documents = [
+      {
+        id: makeId('doc'),
+        tenant_id: l.tenant_id,
+        owner_type: 'learner' as DocOwnerType,
+        owner_id: l.id,
+        owner_name: learnerName,
+        doc_type: args.doc,
+        file_name: `${l.first_name.toLowerCase()}_${args.doc}.pdf`,
+        status: docStatus,
+        uploaded_at: nowIso(),
+        uploaded_by: learnerName,
+        ...(docStatus === 'verified' || docStatus === 'rejected'
+          ? { verified_at: nowIso(), verified_by: 'Admin' }
+          : {})
+      },
+      ...updatedDb.documents
+    ];
+  }
+
+  demoSet(updatedDb);
 }
 
 export function demoAddAttendanceSession(input: Omit<AttendanceSession, 'id' | 'created_at'> & { created_at?: string }) {
@@ -1034,4 +1186,55 @@ export function demoUpdateExpense(id: string, patch: Partial<Expense>) {
 export function demoDeleteExpense(id: string) {
   const db = demoGet();
   demoSet({ ...db, expenses: db.expenses.filter((e) => e.id !== id) });
+}
+
+// ===================== Documents =====================
+
+export function demoAddDocument(
+  input: Omit<DemoDocument, 'id' | 'uploaded_at'> & { uploaded_at?: string }
+): DemoDocument {
+  const db = demoGet();
+  const next: DemoDocument = {
+    id: makeId('doc'),
+    uploaded_at: input.uploaded_at ?? nowIso(),
+    ...input
+  };
+  demoSet({ ...db, documents: [next, ...db.documents] });
+  return next;
+}
+
+export function demoUpdateDocument(id: string, patch: Partial<DemoDocument>) {
+  const db = demoGet();
+  demoSet({
+    ...db,
+    documents: db.documents.map((d) => (d.id === id ? { ...d, ...patch } : d))
+  });
+}
+
+export function demoDeleteDocument(id: string) {
+  const db = demoGet();
+  demoSet({ ...db, documents: db.documents.filter((d) => d.id !== id) });
+}
+
+export function demoVerifyDocument(id: string, verifier: string) {
+  demoUpdateDocument(id, {
+    status: 'verified',
+    verified_at: nowIso(),
+    verified_by: verifier
+  });
+}
+
+export function demoRejectDocument(id: string, verifier: string, notes?: string) {
+  demoUpdateDocument(id, {
+    status: 'rejected',
+    verified_at: nowIso(),
+    verified_by: verifier,
+    notes: notes ?? undefined
+  });
+}
+
+export function demoGetDocumentsForOwner(ownerType: DocOwnerType, ownerId: string): DemoDocument[] {
+  return demoGet().documents.filter(
+    (d) => d.owner_type === ownerType && d.owner_id === ownerId
+  );
 }
