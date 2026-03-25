@@ -9,7 +9,7 @@ const navItems: { to: string; label: string; end?: boolean }[] = [
   { to: '/dashboard', label: 'Overview' },
   { to: '/recruitment/applicants', label: 'Recruitment' },
   { to: '/learners', label: 'Learners' },
-  { to: '/crm/companies', label: 'CRM' },
+  { to: '/crm/companies', label: 'Companies' },
   { to: '/finance', label: 'Finance', end: false },
   { to: '/documents', label: 'Documents' },
   { to: '/reports', label: 'Reports' }
